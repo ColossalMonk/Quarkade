@@ -46,7 +46,7 @@ All titles are working titles. Before a game is released, check its name on the 
 | hc04 | Snug Bento ✅ v1.0 built (was "Bento Snug") | Sort | Drag | 2D | M |
 | hc05 | Aisle Nine ✅ v1.0 built | Sort | Tap | 2.5D | M |
 | hc06 | Koi Out ✅ v1.0 built (was "Outbound") | Escape | Tap | 2D | M |
-| hc07 | Harbor Hustle | Escape | Tap | 2.5D | M |
+| hc07 | Harbor Hustle ✅ v1.0 built | Escape | Tap | 2D | M |
 | hc08 | Untwine | Escape | Drag | 2D | S |
 | hc09 | Marble Junction | Escape | Tap | 3D | M |
 | hc10 | Catnap Shuffle | Escape | Drag | 2D | S |

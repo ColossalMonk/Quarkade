@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Harbor Hustle</string>
+    <string name="title_activity_main">Harbor Hustle</string>
+    <string name="package_name">com.quarkade.harborhustle</string>
+    <string name="custom_url_scheme">com.quarkade.harborhustle</string>
+</resources>

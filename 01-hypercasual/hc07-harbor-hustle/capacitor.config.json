@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.harborhustle",
+  "appName": "Harbor Hustle",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#1d5a7a"
+  },
+  "ios": {
+    "backgroundColor": "#1d5a7a"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#e0402e"
+    }
+  }
+}
