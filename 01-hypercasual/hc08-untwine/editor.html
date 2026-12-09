@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Untwine level editor (dev)</title>
+    <style>
+      body { font: 15px system-ui, sans-serif; margin: 0; background: #d8d0f0; color: #3b2a1e; }
+      main { display: grid; grid-template-columns: minmax(340px, 520px) 1fr; gap: 16px; padding: 16px; height: calc(100vh - 32px); box-sizing: border-box; }
+      section { display: flex; flex-direction: column; min-height: 0; }
+      textarea { flex: 1; font: 12px ui-monospace, Consolas, monospace; border-radius: 8px; border: 1px solid #b89f80; padding: 8px; min-height: 260px; }
+      input { font: 14px ui-monospace, monospace; width: 80px; border-radius: 6px; border: 1px solid #b89f80; padding: 6px; }
+      button { font: 600 14px system-ui; padding: 8px 12px; border-radius: 8px; border: 0; background: #2f7a6a; color: #fff; cursor: pointer; margin: 4px 4px 0 0; }
+      button.alt { background: #7d6450; }
+      pre { background: #fff; border-radius: 8px; padding: 10px; white-space: pre-wrap; max-height: 240px; overflow: auto; margin: 8px 0 0; }
+      #stage { position: relative; flex: 1; border-radius: 12px; overflow: hidden; background: #141c3a; min-height: 400px; }
+      #board { width: 100%; height: 100%; display: block; }
+      #status { position: absolute; left: 10px; top: 10px; font: 600 14px system-ui; background: rgba(255, 248, 236, 0.85); border-radius: 8px; padding: 4px 8px; }
+      .help { font-size: 13px; color: #6b5442; margin: 4px 0 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2 style="margin:0">Untwine level editor</h2>
+        <div class="help">
+          Level JSON (<code>LevelDef</code>). <code>w</code>, <code>h</code>: the lattice; points are <code>y·w + x</code>. <code>holes</code>: points with a hole. <code>hooks</code>: <code>{at: point}</code> plus optional <code>nail: 1</code> or <code>lock: colour</code>.
+          <code>strings</code>: <code>{c: colour, k: [hook ids]}</code> (2 hooks, or 3 for a garland; a hook in two strings is a shared hook). Optional <code>posts</code> (lamp-post points). <code>moves</code>: the limit.
+          <code>sol</code>: a plan, each move <code>hook·100 + point</code>.
+        </div>
+        <textarea id="json" spellcheck="false"></textarea>
+        <div>
+          <input id="n" type="number" value="45" min="1" />
+          <button class="alt" id="load">Load level N</button>
+          <button class="alt" id="gen">Generate N</button>
+        </div>
+        <div>
+          <button id="check">Check + rate</button>
+          <button id="play">Play in game</button>
+          <button class="alt" id="step">Step plan</button>
+          <button class="alt" id="reset">Reset preview</button>
+          <button class="alt" id="save">Save JSON</button>
+        </div>
+        <pre id="out"></pre>
+      </section>
+      <section><div id="stage"><canvas id="board"></canvas><div id="status"></div></div></section>
+    </main>
+    <script type="module" src="/src/dev/editor.ts"></script>
+  </body>
+</html>

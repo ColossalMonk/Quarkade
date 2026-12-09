@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Untwine</string>
+    <string name="title_activity_main">Untwine</string>
+    <string name="package_name">com.quarkade.untwine</string>
+    <string name="custom_url_scheme">com.quarkade.untwine</string>
+</resources>

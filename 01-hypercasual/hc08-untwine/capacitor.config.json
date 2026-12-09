@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.untwine",
+  "appName": "Untwine",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#141c3a"
+  },
+  "ios": {
+    "backgroundColor": "#141c3a"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#ffc53d"
+    }
+  }
+}
