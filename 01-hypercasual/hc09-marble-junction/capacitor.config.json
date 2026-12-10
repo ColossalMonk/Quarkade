@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.marblejunction",
+  "appName": "Marble Junction",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#e9cfa4"
+  },
+  "ios": {
+    "backgroundColor": "#e9cfa4"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#e8403a"
+    }
+  }
+}
