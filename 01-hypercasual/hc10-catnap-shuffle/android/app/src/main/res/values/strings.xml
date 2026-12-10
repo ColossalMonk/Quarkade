@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Catnap Shuffle</string>
+    <string name="title_activity_main">Catnap Shuffle</string>
+    <string name="package_name">com.quarkade.catnapshuffle</string>
+    <string name="custom_url_scheme">com.quarkade.catnapshuffle</string>
+</resources>

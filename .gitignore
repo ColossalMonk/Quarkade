@@ -6,3 +6,4 @@ dist/
 Thumbs.db
 press/qa-*.png
 **/press/qa-*.png
+**/.pack-cache/

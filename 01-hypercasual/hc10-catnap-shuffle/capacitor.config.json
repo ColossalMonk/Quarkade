@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.catnapshuffle",
+  "appName": "Catnap Shuffle",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#fbe9d4"
+  },
+  "ios": {
+    "backgroundColor": "#fbe9d4"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#3f9a8c"
+    }
+  }
+}
