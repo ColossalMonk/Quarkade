@@ -13,7 +13,8 @@
     "01-hypercasual/hc07-harbor-hustle",
     "01-hypercasual/hc08-untwine",
     "01-hypercasual/hc09-marble-junction",
-    "01-hypercasual/hc10-catnap-shuffle"
+    "01-hypercasual/hc10-catnap-shuffle",
+    "01-hypercasual/hc11-shave-and-shape"
   ],
   "devDependencies": {
     "@types/node": "^22.20.5",

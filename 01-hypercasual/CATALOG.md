@@ -50,7 +50,7 @@ All titles are working titles. Before a game is released, check its name on the 
 | hc08 | Untwine ✅ v1.0 built | Escape | Drag | 2D | S |
 | hc09 | Marble Junction ✅ v1.0 built | Escape | Tap | 3D | M |
 | hc10 | Catnap Shuffle ✅ v1.0 built | Escape | Drag | 2D | S |
-| hc11 | Shave & Shape | Satisfying | Drag | 3D | M |
+| hc11 | Shave & Shape ✅ v1.0 built | Satisfying | Drag | 3D | M |
 | hc12 | Rinse Reveal | Satisfying | Drag | 2D | S |
 | hc13 | Latte Pour | Satisfying | Hold | 2D | M |
 | hc14 | One Peel | Satisfying | Drag | 3D | M |

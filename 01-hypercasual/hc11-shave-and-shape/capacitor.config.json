@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.shaveandshape",
+  "appName": "Shave & Shape",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#ffe3ea"
+  },
+  "ios": {
+    "backgroundColor": "#ffe3ea"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#e0607a"
+    }
+  }
+}
