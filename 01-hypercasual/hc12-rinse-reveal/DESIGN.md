@@ -1,308 +1,345 @@
 # hc12 · Rinse Reveal — Design
 
-> Status: **Draft, written early**. Build order: **12th** (games are built in ID order).
+> Status: **Approved** (2026-12-11). **v1.0 built** (2026-12-15): see `BUILD.md`. Build order: **12th**. Effort: **S–M** (a cleaning grid and shaders much like Shave & Shape's; no solver needed). Name: **Rinse Reveal** (catalog title, kept; see Decisions made).
+>
 > Route: **Open**. CrazyGames first, then Playgama, GameDistribution, GamePix, GameMonetize and YouTube Playables.
+>
+> This replaces the early draft (2026-11-12). Its grime types, nozzles, sparkles, combo and "no pixel-hunting" finish are kept; the meta now follows the series (coins, four power-ups, a star-gated collection) and everything is drawn in code.
+
+**Sources for this design:** a 2026-12-11 search of power-washing games:
+- **The portals are busy with them:** [Power Wash Cleanup](https://poki.com/en/g/power-wash-cleanup) on Poki (click to clean a rocket or an ice-cream truck), and on CrazyGames [Power Wash and Restoration Inc.](https://www.crazygames.com/game/power-wash-and-restoration-inc-jjl) (60+ vehicle jobs plus repairs), [Pressure Wash Panic](https://www.crazygames.com/game/pressure-wash-panic) (timed driveways, a fan and a jet nozzle, strikes for soaking the car or the cat) and [Power Wash Town](https://www.crazygames.com/game/power-wash-town) (first-person), all from late 2026.
+- **Mobile is full of them too:** [Power Wash! - Water Gun Games](https://apps.apple.com/us/app/id1592311276) (4.5★, 8.8K ratings, praised as relaxing), [Pressure Washer: Squeaky Clean](https://apps.apple.com/app/id1484805464) ("reveal their sparkling nature") and the official PowerWash Simulator port, whose reviews complain about touch controls.
+- **The gap:** in all of them the reward is just a clean object. Here the reward is a **bright hidden pattern** that grows as you wash, like a scratch card, plus a water budget that makes nozzle choice matter.
+- **Name:** no game called "Rinse Reveal" turned up (nearest: Rinse 'n' Rotate, an itch.io jam game; Rinse and Repeat, a 2015 indie game). It stands apart from the many "Power Wash …" titles.
 
 ---
 
 ## 1. Concept
 
-**The game in one line:** Power-wash the grime off everyday objects to uncover the bright hidden pattern underneath.
+**The game in one line:** A grimy garden gnome (or kettle, rocket, skateboard…) sits in the sun. Spray the grime away and a bright pattern appears underneath: mandala, terrazzo, plaid, confetti. Mind the water tank.
 
-**Thumbnail idea:** One object split in half. The left half is caked in brown grime; the right half is freshly washed, wet and glossy, showing a vivid pattern. A spray of water runs along the dividing line. No text.
+**Thumbnail idea:**
+- A garden gnome split down the middle: the left half caked in brown mud and green moss, the right half freshly washed, wet and glossy, covered in a vivid turquoise-and-coral mandala.
+- A fan of water spray along the dividing line, droplets catching the light. No text.
 
 **What it should feel like:**
-1. **The reveal.** Every stroke uncovers colour. The best moment is when the whole pattern appears at 100%.
-2. **Calm, but still a game.** There is a water tank, so being efficient earns stars. Failing is gentle: you never lose progress.
-3. **Wanting to collect them all.** Every cleaned object goes into a gallery, grouped into themed sets.
+1. **The reveal.** Every stroke uncovers colour; the whole pattern pops with a shine at 100%.
+2. **Smart, not frantic.** The tank rewards the right nozzle on the right grime: a wide fan for dust, a jet for rust and gum, soap on the stubborn bits. No timer.
+3. **A growing gallery.** Every object you clean joins your gallery wearing the pattern you uncovered.
 
-**Trend it rides:** power-washing and cleaning videos, which are a lasting "oddly satisfying" staple.
+**Trend it rides:** power-washing and cleaning videos, a lasting "oddly satisfying" staple, and the power-wash games already doing well on the portals.
 
 **How it differs from what already exists:**
-- **Not a copy of PowerWash Simulator.** That game is 3D and first-person, you clean whole environments, and the reward is an object that's simply clean. Rinse Reveal is 2D, shows one object per level, and the reward is a **hidden design** coming out, more like a scratch card than a cleaning job.
-- It uses its own UI, look and names. Nothing is borrowed from other cleaning games.
+- **A hidden pattern, not just a clean object:** a scratch-card reveal on every level.
+- **A water budget:** stars by water left, so nozzle choice and clean strokes matter.
+- **Grime with character:** layers (mud over rust), gum only a jet shifts, delicate stickers a jet would chip, muddy drips that re-dirty what's below.
+- **2D, one object at a time,** 20–45 seconds a level: short enough for portals and phones.
 
-**Length:** a level takes 20–45 seconds. A session is 10–15 levels, about 5–10 minutes.
+**Length:** a level takes 20–45 s. A session is 10–15 levels (5–10 min). A gallery set takes about 10 levels.
 
 ---
 
 ## 2. Art assets
 
-**Visual approach:** almost everything is made in code. The only hand-made art is the object outlines.
+**Visual approach:** a 2D orthographic three.js scene, as in Untwine and Catnap Shuffle. Everything is made in code, as in Shave & Shape.
 
-| Layer | How it's made |
+| Element | How it's made |
 |---|---|
-| Object shape | One flat outline (a silhouette) per object, stored as SVG |
-| Hidden pattern | Generated by a shader, so there's no art to draw |
-| Grime | A noise shader with a colour range for each grime type |
-| Wet sheen and drips | A shader: wet areas darken and shine, then dry out |
-| Water spray | Particles that all use one soft-circle texture |
-| Background | A soft gradient for each theme |
+| **Objects** | Silhouettes built from simple primitives (circles, ellipses, rounded boxes, polygons, capsules) in code, like Shave & Shape's soaps, with a few inner detail lines (a door seam, a wheel hub) drawn as darker strokes |
+| **Hidden pattern** | One pattern shader with 12 families (stripes, polka dots, checks, mandala, waves, Truchet tiles, terrazzo, plaid, sunburst, hex, scales, confetti) × palettes, masked by the object's silhouette |
+| **Grime** | A cleaning grid (one value per layer per cell) uploaded as a texture; the grime shader colours each layer with noise (dust, mud, moss, rust, paint) and draws gum as raised blobs |
+| **Wet sheen** | A wetness channel: freshly washed areas darken, shine and drip, then dry out over a couple of seconds |
+| **Spray** | Instanced droplets from the nozzle, a soft mist, splashes where it hits grime, and dirty water running off |
+| **Decals** | Delicate stickers (a star, a heart, a stripe of paintwork) drawn over the pattern, which chip under a jet |
+| **Sparkles** | Little gems hidden under the grime that twinkle once uncovered |
+| **Yard** | A sunny backdrop per theme (driveway, garden, kitchen tiles, playground, street, launch pad) drawn with shaders |
+| **Gallery** | Drawn on a canvas: each set's 8 objects with their revealed patterns, the rest as faint outlines |
 
-### Asset list (first release)
+### Asset list
+| Asset | Source | Size |
+|---|---|---|
+| Grime, pattern, wet, yard shaders | Written in GLSL | Code |
+| 48 objects (6 sets × 8) | Primitive lists in `objects.ts` (text data) | ~20 KB |
+| Pattern families, palettes | `patterns.ts` (text data) | ~3 KB |
+| UI kit and icons | forge UI plus Kenney (CC0), recoloured in fresh teal, coral and sunshine yellow | ~150 KB |
+| Font | Baloo 2 (OFL), already in the repo | ~40 KB |
+| Sound and music | WebAudio (forge `Synth`, plus a breezy "sunny yard" `SongSpec` for `Music`) | Code |
 
-| Asset | How many | Source | Licence | Size |
-|---|---|---|---|---|
-| Object outlines (SVG) | 30 at launch, then +10 per update | Built from simple shapes, adapted from Kenney packs (CC0) or Microsoft Fluent Emoji *flat* (MIT, needs a licence notice) | CC0 / MIT | ~2 KB each, ~60 KB total |
-| Pattern shaders | 12 functions: stripes, polka dots, checks, mandala, waves, Truchet tiles, terrazzo, plaid, sunburst, hex, scales, confetti | Written by hand in GLSL | Own | Code |
-| Palettes | 8, each with 5 colours | Lospec | Free | Code |
-| Grime types | 6: dust, mud, moss, rust, paint, gum | Noise settings and colour ranges | Own | Code |
-| Particle texture | 1 soft circle, 64 px | Made in code | Own | <1 KB |
-| UI kit | Buttons, panels, icons | Kenney UI pack, recoloured to the palette | CC0 | ~150 KB |
-| Nozzle icons | 4 | Kenney icons or simple shapes | CC0 | small |
-| Font | 1 rounded display font | Google Fonts (Fredoka or Baloo 2) | OFL | ~40 KB, subset |
+**Sound:**
+- a water hiss (filtered noise): brighter while it's taking grime off, softer on clean areas; the jet is sharper, the fan softer
+- a little squeak when a patch comes fully clean, a gurgle as the tank runs low
+- a chime when a sparkle is uncovered, a sticker "tick" if a decal chips
+- a rising sparkle and a shine "ting" when the pattern pops at 100%
 
-**The objects at launch, in 6 themed sets of 5:**
+**Music:** forge `Music` with a breezy, sunny loop (ukulele-ish plucks, soft pads), on by default like the other games.
 
-| Set | Objects |
-|---|---|
-| Garage | car door, bike, toolbox, tyre, mailbox |
-| Garden | gnome, birdbath, watering can, bench, flowerpot |
-| Kitchen | frying pan, kettle, fridge door, toaster, teapot |
-| Playground | slide, skateboard, rocking horse, beach ball, scooter |
-| Street | fire hydrant, phone booth, bus stop sign, bin, lamp post |
-| Space | rocket, satellite, moon rover, astronaut helmet, UFO |
+**Thumbnails and store art:** `?press=1` renders the split dirty/clean hero shot at every portal size.
 
-**Sound:** everything can be made in code with WebAudio, so there are no sound files to download.
-
-| Sound | How it's made |
-|---|---|
-| Water hiss | Filtered noise. The pitch follows the nozzle, and it gets brighter on new dirt and duller on already-clean areas |
-| Squeak | A short sine chirp when a patch comes fully clean |
-| Sparkle | A rising chime on 100% |
-| Coin | A tick |
-
-Music is optional: one calm CC0 loop of about 300 KB, muted by default on the first visit. An optional CC0 recorded hiss can replace the generated one if that sounds too thin.
-
-**Thumbnails and store art:** captured in-game from a debug "thumbnail mode" that lays out the split view. Export every size each portal needs from one 1920×1080 master and one 1080×1920 master.
-
-**Size budget:** about **1.5 MB** initial download (three.js core ~600 KB gzipped, game code, UI kit, font). That's well under the 5 MB limit.
+**Size budget:** about 0.8 MB initial download.
 
 ---
 
 ## 3. How ads will work
 
-All ad calls go through the **forge** adapter: `ads.break()`, `ads.rewarded(placement)` and `game.happy()`.
+The same forge policy as the other games (`AdBudget`, `interstitialDue`, `buyCard`).
 
-### Interstitial ads (`commercialBreak`)
-- **Shown:** on the level-complete screen, after the reveal animation, when the player taps **Next**.
+**Interstitial ads:**
+- **Shown:** on the level-complete "Next" button.
 - **Never shown:**
-  - before the first level, or during levels 1–3 (first impressions matter)
+  - in levels 1–5
   - in the middle of a level
-  - on retry
-  - when the player has just watched a rewarded ad
-- **How often:** at most one every 3 levels *and* at least 90 seconds apart. The portals also limit frequency on their side, so our limit is just a minimum spacing.
+  - after a gallery set is finished
+  - right after a rewarded ad
+- **How often:** every 3+ levels, at least 90 s apart.
+- **App "Remove ads":** turns interstitials off.
 
-### Rewarded ads
-| Placement | What the player gets | When it's offered | Limit |
+**Power-ups (coins or one rewarded ad):**
+
+| Item | Coins | One ad gives | Ad limit |
 |---|---|---|---|
-| **Refill tank** | +50% water and carry on | The tank runs dry before 100% | Once per level |
-| **Turbo for a level** | The turbo nozzle for this level | Before the level starts, on levels with tough grime | Once per level |
-| **Double coins** | 2× the coins earned | Level-complete screen | Every level |
-| **Find a sparkle** | Shows where a hidden sparkle is | During a level that still has unfound sparkles | Once per level |
-| **Daily retry** | A second attempt at the daily challenge | Daily challenge result screen | Once per day |
+| 🌀 Turbo | 100 | 1 | 1 / level |
+| 🪣 Bucket | 150 | 1 | 1 / level |
+| 🧽 Squeegee | 200 | 1 | 1 / level |
+| 🌧 Rain Shower | 250 | 1 | 1 / level, 5 / day |
 
-Rewarded ads are always optional. Every button shows exactly what you'll get. If no ad is available, the button greys out instead of failing silently.
+**Other rewarded ads:**
 
-### Portal SDK events
-| Event | When it fires |
+| Placement | What the player gets |
 |---|---|
-| `gameplayStart` | The first touch in a level |
-| `gameplayStop` | Level complete, pause, or an ad starting |
-| `happyTime` | 100% reveal with 3 stars, and completing a set |
-| Pause and mute | Audio and the game pause when an ad starts or the tab is hidden, and resume afterwards |
-| Loading | Report loading progress, and signal "loading finished" when the menu is ready |
+| The tank runs dry | +50% water and carry on (once per level) |
+| Pre-level boost | Start a Big Wash with a free Turbo |
+| Double coins | 2× the coins on the win screen |
+| Daily retry | Once per day |
 
-### Platform notes
-| Platform | Notes |
-|---|---|
-| CrazyGames | Full Launch needs their SDK and ad requirements. Basic Launch (the test) can run without ads |
-| YouTube Playables | Use the Playables SDK. Ads and pausing follow YouTube's rules. Keep the bundle under 15 MiB, which this game easily meets |
-| GameDistribution, GamePix, GameMonetize, Playgama | Use each platform's driver in forge (or Playgama Bridge). Same placements as above |
+**Rules and caps:**
+- At most 3 rewarded ads per level and 20 per day.
+- Rewarded buttons use 🎬, aren't green, and always sit next to a plain button.
+
+**Free allowance:**
+- 3 free uses of each power-up when it unlocks.
+- 1 random power-up for each finished gallery set.
+- A Bucket for every 7-day streak.
+
+**Portal SDK events:** gameplay start and stop around each level and each modal. A "happy time" on a ★★★ reveal and when a gallery set is finished. Mute and pause follow the host.
 
 ---
 
 ## 4. Gameplay and progression
 
 ### Controls
-- **Main control:** press and drag to spray. The nozzle appears slightly above your finger or cursor, so your finger never hides the spray.
-- **Second control:** tap a nozzle button at the bottom of the screen to switch nozzles. Only shown once you have 2 or more nozzles.
-- **Desktop:** hold the mouse button and move. Keys 1–4 switch nozzles.
+- **Press and drag to spray.** On touch the nozzle sits about 60 px above the finger, so the spray is never hidden. With a mouse it's at the pointer.
+- **Tap a nozzle** in the nozzle strip to switch (shown once there are two).
+- **Desktop:** hold the mouse button and move; 1–3 switch nozzles; Q/W/E/R use power-ups.
 
-### Core loop
-1. A grimy object slides in.
-2. The player sprays to clean it, and the **clean %** meter fills.
-3. At 100%, the pattern pops with a shine sweep, a sparkle sound and confetti.
-4. Stars and coins are shown, along with a rewarded "double coins" offer.
-5. On to the next level.
+### The rules
+1. **The object:** one object per level, with up to three layers of grime over its hidden pattern.
+2. **Spraying** wears grime away under the nozzle; the clean % meter fills. Water drains from the tank while you spray.
+3. **Grime hardness:**
 
-### Mechanics
-- **Water tank:** spraying uses water, and the gauge sits next to the meter. Every level gives at least 20% more water than a good run needs.
-- **Grime hardness:** each grime type takes a different amount of spraying.
+   | Grime | Hardness | Notes |
+   |---|---|---|
+   | Dust | 0.5 | One quick pass |
+   | Mud | 1.0 | |
+   | Moss | 1.5 | |
+   | Rust | 2.5 | |
+   | Paint | 3.0 | |
+   | Gum | — | Raised blobs only the Jet shifts |
 
-  | Grime | Hardness | Notes |
-  |---|---|---|
-  | Dust | 0.5 | Comes off in one quick pass |
-  | Mud | 1.0 | |
-  | Moss | 1.5 | |
-  | Rust | 2.5 | |
-  | Paint | 3.0 | |
-  | Gum | Special | Blobs that only the Jet nozzle removes |
+   Layers come off top first (mud over rust over the pattern).
+4. **Nozzles** (unlocked by level, not bought):
 
-  Grime can be **layered**, for example mud over rust.
-- **Nozzles,** unlocked as you progress:
+   | Nozzle | Unlocks | Width | Strength | Water use | Notes |
+   |---|---|---|---|---|---|
+   | **Fan** | start | Wide | 1.0 | 1.0 | Safe on stickers |
+   | **Jet** | 12 | Narrow | 2.5 | 1.2 | Shifts gum; **chips stickers** |
+   | **Soap** | 25 | Medium | 0 | 0.5 | Foams grime: it then comes off at half its hardness |
 
-  | Nozzle | Width | Strength | Water use |
-  |---|---|---|---|
-  | **Fan** (starter) | Wide | 1.0 | 1.0 |
-  | **Jet** | Narrow | 2.5 | 1.2 |
-  | **Turbo** | Medium, rotating | 3.0 | 1.8. **Damages delicate decals** |
-  | **Soap** | Medium | 0 | 0.6 |
+5. **The tank:** every level gives at least 20% more water than a good run needs (§5).
+6. **Clean, then finish:** at 90% the last dirty spots gently pulse; at 98% the final specks rinse away by themselves and the pattern pops.
+7. **Sparkles:** 0–3 little gems hidden under the grime; uncovering one is worth +10 coins.
+8. **Combo:** one continuous stroke that keeps uncovering new grime builds ×1 → ×2 → ×3 coins; lifting the finger, or spraying clean areas for half a second, resets it.
 
-  Soap is a pre-treatment: it halves the hardness of whatever it covers, and you rinse with another nozzle afterwards.
-- **Delicate decals:** from level 25, some objects have decals such as stickers or paintwork. Turbo spray on a decal chips it and costs a star. This gives a reason to switch nozzles.
-- **Hidden sparkles:** 0–3 per level, hidden under the grime. Uncovering one plays a chime and adds a gem to your gems (the premium currency).
-- **Cleaning combo:** a continuous stroke that keeps uncovering new dirt builds a combo (×1 → ×2 → ×3 coins). Lifting your finger, or spraying areas that are already clean for 0.5 s, resets it.
-- **No pixel-hunting:** at 90%, the remaining dirty spots gently pulse. At 98%, the last specks wash off by themselves.
+### Specials (each introduced alone, with a tip and the coach's pointing hand)
+| Level | Special | What it does |
+|---|---|---|
+| 12 | **Gum and the Jet** | Gum blobs that only the Jet nozzle shifts |
+| 25 | **Layers and Soap** | Two grime layers (mud over rust); the Soap nozzle foams stubborn grime so it comes off at half its hardness |
+| 45 | **Stickers** | Delicate decals (stars, hearts, paintwork) over the pattern: the Jet or Turbo chips them, the Fan is safe. A chipped sticker costs a star |
+| 61 | **Drips** | Washing mud sends dirty drips running down that leave streaks on clean areas below; work from the top down |
+| 91 | **Two sides** | Big objects have a back too: when the front is done, the object flips and you wash the back, which hides a second pattern |
 
-### Win, fail and star rating
-- **Win:** the object reaches 100% (or 98%, when the auto-finish kicks in).
-- **Stars:** based on how much water is left.
+### Power-ups
+| Power-up | Unlocks | What it does | Problem it solves | Stars |
+|---|---|---|---|---|
+| 🌀 **Turbo** | Level 8 | 10 s at triple strength with no extra water (the catalog's ad reward). It chips stickers like the Jet | Hard grime | None |
+| 🪣 **Bucket** | Level 15 | +40% water | Running low | None |
+| 🧽 **Squeegee** | Level 25 | One swipe wipes a full band across the object clean of every layer | A stubborn patch | Caps the level at ★★ |
+| 🌧 **Rain Shower** | Level 40 | A shower washes all dust and mud off the whole object | A big, grubby object | Caps the level at ★★ |
 
-  | Stars | Water left |
-  |---|---|
-  | ★★★ | ≥ 35% |
-  | ★★ | ≥ 15% |
-  | ★ | Finished at all |
-
-  A chipped decal costs one star, but you always keep at least one.
-- **Soft fail:** when the tank runs dry, the player chooses **Refill (rewarded ad)** or **Retry**. Nothing is ever lost.
+### Win, stars, coins
+- **Win:** 100% clean (or the auto-finish at 98%).
+- **Stars by water left:** ★★★ with 35% or more, ★★ with 15%, ★ for finishing. A chipped sticker costs one star (never below ★).
+- Squeegee and Rain Shower cap the level at ★★; playing on after the refill ad gives ★ only.
+- **Coins:** the shared formula (base 6, +3 per star, a difficulty bonus, +25% first try, ×2 Big Wash, +100 Grand Wash), plus the combo multiplier and +10 per sparkle.
 
 ### Progression
-- **Coins** come from levels, combos and stars. They buy upgrades:
+- **The gallery (the main goal):**
+  - **Six sets, 8 objects each:**
+    - Garage: car door, bike, toolbox, tyre, mailbox, lawn mower, watering hose reel, wheelbarrow
+    - Garden: gnome, birdbath, watering can, bench, flowerpot, birdhouse, wellington boots, sundial
+    - Kitchen: frying pan, kettle, fridge door, toaster, teapot, mixer, cake tin, saucepan
+    - Playground: slide, skateboard, rocking horse, beach ball, scooter, swing, seesaw, bucket and spade
+    - Street: fire hydrant, phone box, bus stop sign, bin, lamp post, post box, parking meter, traffic cone
+    - Space: rocket, satellite, moon rover, astronaut helmet, UFO, space station, telescope, robot
+  - **Each chapter of about 10 levels fills one set:** normal levels clean that set's next object; Breathers and Big Washes pick their own.
+  - Each cleaned object shows in the gallery wearing the pattern you revealed, with your best stars; washing it again later can change its pattern.
+  - A finished set unlocks **new pattern families** (they turn up in later levels) and opens the next set. Sets are also gated by total stars (0 / 25 / 40 / 55 / 70 / 85, as tuned in Shave & Shape). After all six, **Encore** sets follow (gold-trimmed objects, rarer palettes).
+- **Pattern families:** stripes, polka dots and checks at the start; mandala, waves, Truchet tiles, terrazzo, plaid, sunburst, hex, scales and confetti from the sets; each in 8 palettes.
+- **Shop** (after level 20):
+  - Nozzle skins: brass, chrome, gold, rainbow
+  - Water: clear, sky blue, bubbles, rainbow mist
+  - Yards: sunny driveway, garden patio, seaside deck, night lights
+- **Daily Wash** (after level 20):
+  - The same object, pattern and grime for everyone each UTC day. Only Turbo, no other power-ups.
+  - Streak, a calendar of tiny sparkling droplets, share text ("🫧 Daily Wash · ★★★ · 42% water left · 🔥 12"), one rewarded retry a day.
 
-  | Upgrade | Levels | Effect |
-  |---|---|---|
-  | Tank size | 10 | +5% water each |
-  | Pressure | 10 | +5% strength each |
-  | Combo duration | 5 | The combo lasts longer before resetting |
+### Tutorial (levels 1–20, hand-made)
+Teaching uses forge's coach (tips, the hand on the first stroke, unlock cards).
 
-  The level generator scales the tank to the player's upgrades (see §5), so upgrades make levels *feel* easier and earn more stars, without ever breaking the difficulty curve.
-- **Gems** come from sparkles and daily streaks. They buy cosmetics only: nozzle skins (gold, rainbow-stream, bubble), water colours and gallery frames.
-- **Gallery:** every cleaned object is saved with its revealed pattern on a themed shelf. Finishing a set of 5 objects unlocks the next theme and a nozzle skin.
-- **Daily challenge:** one object a day that's the same for everyone (seeded by date). Score = clean % per litre. There's a personal best and a **streak** counter.
-- **Themes unlock by total stars,** not by level number. That way a player can't get stuck behind one level they can't 3-star.
-
-### Tutorial (the first 10 levels)
 | Level | Teaches |
 |---|---|
-| 1 | Small object, dust only, no tank. "Drag to spray." |
-| 2 | Mud. The tank appears (with lots of water). |
-| 3 | The first hidden sparkle. |
-| 4 | Stars are explained. |
-| 5 | An easy breather level. The first upgrade shop visit. |
-| 6 | Moss. |
-| 7 | The Jet nozzle unlocks. A gum blob that only Jet removes. |
-| 8 | Two layers of grime. |
-| 9 | Combo shown in the UI. |
-| 10 | A "big" object (a mini boss), followed by the first set-complete celebration. |
+| 1 | A small object, dust only, no tank: "Drag to spray" (the hand shows the drag) |
+| 2 | Mud; the tank appears with plenty of water |
+| 3 | The first sparkle |
+| 4 | Stars: "water left decides your stars" |
+| 5 | A Breather |
+| 6 | Moss |
+| 7 | The gallery: "every object you clean joins your gallery" (top right) |
+| 8 | Turbo unlocks |
+| 9 | The combo |
+| 10 | A Big Wash (a larger object, more grime) |
+| 11 | Rust |
+| 12 | The Jet nozzle and gum |
+| 13–14 | Practice: switching nozzles |
+| 15 | Bucket unlocks |
+| 16–19 | Practice; paint, tighter tanks |
+| 20 | The Garage set's last object; shop and Daily open |
 
 ---
 
 ## 5. Infinite levels and level progression
 
 ### What makes up a level
-A level is fully described by a **seed** and a **difficulty number** `d`:
-
 ```
 Level = {
-  object:     pick(objectPool, seed, noRepeatWithin = 8)
-  pattern:    pick(12 patterns, seed) + palette pick(8)   // 96 looks for each object
-  grime:      1–3 layers, each = {type, noise seed, coverage %, hardness}
-  tank:       waterNeeded(level, nozzles, upgrades) × slack(d)
-  decals:     0–3 delicate zones (from level 25)
-  sparkles:   0–3 positions in the dirtiest areas
-  isBig:      every 10th level → larger object, more grime
-  isBreather: every 5th level (when it isn't also a big level) → d − 2
+  object:    an id from objects.ts (or the gallery's next object)
+  pattern:   family + palette + seed
+  grime:     1–3 layers, each { type, noise seed, coverage }
+  gum:       blob positions (from 12)
+  stickers:  shapes and positions (from 45)
+  drips:     on or off (from 61)
+  back:      a second pattern and grime for the back side (from 91)
+  sparkles:  0–3 positions under the thickest grime
+  tank:      water needed × slack
+  D, tag
 }
 ```
 
-With 30 objects × 12 patterns × 8 palettes × 6⁽¹⁻³⁾ grime combinations, that's **hundreds of thousands** of distinct levels. Adding content means adding one SVG outline at a time.
+### Generator (always finishable, measured by a bot)
+1. **Object:** the gallery's next object on normal levels; otherwise one from the open sets.
+2. **Pattern:** a family the player has unlocked (the game swaps in an owned one, as Shave & Shape does with soap types) and a palette.
+3. **Grime:** layers chosen by difficulty, each a noise field (coverage 60–100%) of one grime type; gum, stickers and sparkles placed by rules (gum on grime, stickers on the pattern, sparkles under the thickest grime).
+4. **Water needed:** a bot washes the level on the real cleaning grid: it picks the best nozzle for each patch (Fan on soft grime, Jet on hard grime and gum, Soap first on paint and rust, never the Jet on stickers), sweeps in a serpentine top to bottom (so drips run onto dirt, not clean areas), and counts the water. The tank is that × slack.
+5. **Slack** goes from 2.0× (level 1) down to 1.25× (late), never lower, so ★★★ (35% left) is always reachable for a tidy player.
+6. **Rate:** D combines layers, hardness, coverage, object size, slack, gum, stickers, drips and two sides.
 
-### Difficulty curve
-- `d` climbs gently, plateaus, then repeats a sawtooth: `d(n) = log2(1 + n/4) × 3`, with breather levels taking −2 and big levels +1.
-- The parameters that change with `d`:
+### How difficulty increases over time
+**Seven levers:**
 
-  | Parameter | Easy | Hard |
-  |---|---|---|
-  | Grime layers | 1 | up to 3 |
-  | Coverage | 60% | 100% |
-  | Average hardness | low | high (rust and paint) |
-  | Water slack | 2.0× | 1.2× (never below that) |
-  | Decals | 0 | up to 3 |
-  | Gum blobs | 0 | up to 5 |
+| # | Lever | Range | What the player feels |
+|---|---|---|---|
+| 1 | Layers | 1 → 3 | More to get through |
+| 2 | Hardness | dust → paint | Nozzle choice matters |
+| 3 | Coverage | 60% → 100% | Less free space |
+| 4 | **Water slack** | 2.0× → 1.25× | Tidier strokes |
+| 5 | Object size | small → big | Longer washes |
+| 6 | Gum and stickers | none → several | Switching nozzles |
+| 7 | Specials | drips, two sides | Planning the order |
 
-- **Chapters** of 20 levels each use one theme's objects and palette. They loop through the themes, and the hardest grime types appear only in later chapters.
+**Difficulty score:**
+```
+D = 1.5·layers + 1.2·avgHardness + 2·coverage + 3·(2 − slack) + 0.5·size + 0.4·gum + 0.6·stickers + 1.5·drips + 2·twoSides
+```
 
-### Generator
-- **Deterministic:** `seed = hash(levelNumber, "rinse-v1")`. The same level number always produces the same level, so the save only needs to store the level number, stars, gallery and wallet.
-- **Always solvable:** `waterNeeded` adds up, for every grime cell, `hardness / bestNozzleStrength × waterUse`, then multiplies by a route factor of 1.3 to allow for overlapping strokes. The tank is set to `waterNeeded × slack(d)`, and slack is never below 1.2. So 3 stars is always reachable with the nozzles the player owns.
-- **Measured against bots:** offline, a scripted bot plays 1,000 generated levels in a serpentine sweep. Any level where the bot can't reach 1 star gets its slack raised. This runs as a test in forge.
-- **Variety guard:** no object repeats within 8 levels, and no pattern-and-palette combination repeats within 5.
+**Target curve:** `D_target(n) = 3 + 14·(1 − e^(−n/180))`. It rises fast early and flattens around level 400. The generator picks the candidate closest to it.
 
-### Hand-made levels
-Levels 1–20 are written by hand in `levels.json` to keep the tutorial pacing exact. From level 21, the generator takes over.
+**Rhythms:**
+- **Gallery chapters** of about 10 levels.
+- Every 5th level is a Breather, every 10th a **Big Wash** (a larger object, ×2 coins), and every 50th after 150 a **Grand Wash** (a two-sided giant).
 
-### Adjusting difficulty when a player struggles
-- If a player fails or retries the same level twice, raise its slack by 10%, up to +30%. This isn't shown to the player.
-- If a player 3-stars 5 levels in a row, lower slack by 5%, never below 1.2.
-- The adjustment is saved as a single number in the save file.
+**Timeline:**
 
-### Daily challenge seed
-- `seed = hash(UTC date, "rinse-daily")`, with a fixed medium difficulty.
-- Everyone gets the same object that day, which makes good shareable content for short videos.
+| Levels | Grime | Slack | New |
+|---|---|---|---|
+| 1–20 | dust, mud, moss, rust; 1 layer | 2.0 → 1.6 | Turbo (8), Jet and gum (12), Bucket (15) |
+| 21–44 | up to paint; 1–2 layers | 1.6 → 1.45 | Soap and layers (25), Squeegee (25), Rain Shower (40) |
+| 45–89 | 2 layers | 1.45 → 1.35 | stickers (45), drips (61) |
+| 90–200 | 2–3 layers | 1.35 → 1.3 | two sides (91), Grand Washes (150) |
+| 201–400 | everything mixed | 1.3 → 1.25 | — |
+| 400+ | everything | 1.25 | **plateau:** variety, not extra difficulty |
+
+**Adjusting difficulty when a player struggles** (as in the other games):
+- A free Bucket after 2 restarts (after 1 for struggling players).
+- An easier version after 3: the same object with 30% more water (★ only).
+- The pre-level boost before Big Washes.
+
+**Daily seed:** `generateDaily(UTC date)`: a mid-curve level (about D 10) with one special, the same for everyone.
 
 ---
 
 ## 6. As a mobile app
 
+The same Capacitor shell as the other games (forge `app` driver and `app-extras`).
+
 | Area | Plan |
 |---|---|
-| **Wrapper** | Capacitor (Android + iOS), using the same web build with forge's `app` driver |
-| **Orientation** | Portrait only. Respect the notch with `env(safe-area-inset-*)` |
-| **Touch** | The nozzle sits 60 px above the finger (can be switched off in settings). Two-finger tap = undo the last nozzle switch. No other gestures |
-| **Haptics** | A light tick about every 80 ms while cleaning new dirt, nothing on already-clean areas. The difference feels great. A success buzz on 100%. A soft bump when a decal chips |
-| **Performance** | The grime mask is 512² on phones (1024² on desktop). Cap the pixel ratio at 2. Clean % is read from a 32² downsample every 250 ms, never every frame. Aim for 60 fps on a mid-range Android phone from 2021 |
-| **App size** | ~10 MB including the WebView shell. Works fully offline |
-| **Ads** | AdMob rewarded ads in the same placements as §3, interstitials capped the same way. Google's UMP consent form (GDPR); App Tracking Transparency prompt on iOS |
-| **In-app purchases** | **Remove ads** (interstitials only; rewarded ads stay available), a **gem pack**, a **starter pack** (gems + gold nozzle). Cosmetics only, never pay-to-win |
-| **Saves** | Capacitor Preferences, using the same save format as the web build. Cloud save (Play Games / iCloud) can come later |
-| **Notifications** | Opt-in only: one local reminder a day for the daily challenge and the streak. No push server |
-| **Store listing** | Keywords: power wash, cleaning, satisfying, ASMR, relaxing, reveal. Screenshots: the split dirty/clean view, the gallery and the daily challenge. Use a short gameplay clip as the preview video |
-| **Compliance** | A privacy policy page (on your own site later). Content rated Everyone, but target audience set to **13+** so Google's Families ad rules don't apply. Show the MIT licence notice if Fluent Emoji outlines are used |
+| **Wrapper** | Capacitor 8 with AdMob, Google's consent form, Apple's tracking prompt, Preferences saves (tamper-checked) and Haptics |
+| **Orientation** | Portrait. The object fills the middle; clean % and the tank at the top; nozzles and power-ups at the bottom |
+| **Touch** | The nozzle sits 60 px above the finger. Strokes are sampled at every pointer event and joined, so fast sweeps never skip |
+| **Haptics** | A light tick about every 80 ms while new grime comes off (nothing on clean areas), a soft bump when a sticker chips, a success buzz at 100% |
+| **Performance** | The cleaning grid is updated on the CPU around the nozzle and uploaded as a texture; clean % is exact from running counters. 60 fps on a 2021 mid-range Android |
+| **In-app purchases** | Remove ads, coin packs, power-up bundle, starter pack, all cosmetics (`rinse_*` IDs) |
+| **Notifications** | Opt-in Daily Wash reminder |
+| **Store listing** | Keywords: power wash, pressure washer, cleaning, satisfying, asmr, relaxing, reveal, patterns. Screenshots: the split dirty/clean view, the gallery, a sticker level, the Daily Wash |
+| **Compliance** | Rated Everyone, target audience 13+, privacy policy from the template |
 
 ---
 
 ## Build notes
 
+### Reuse
+- **forge:** everything the first eleven games used: drivers, the tamper-checked `SaveSlot`, Synth/Music, i18n, tweens, the UI shell, `AdBudget`, buy card, shop, Daily, settings, coach, app extras and `build-all`.
+- **From Shave & Shape:** the primitive shape library and its rasteriser (soaps → objects), the grid-as-texture rendering, stroke stamping with the touch offset, the collection shelves (→ gallery sets), the owned-pool swap (soap types → pattern families), the editor shell, press composer and store kit.
+- **New for this game:** grime layers with hardness and wetness, nozzles, the pattern shader families, spray and drip effects, the water bot.
+
 ### Key implementation decisions
-- **Rendering:** a three.js orthographic camera with one full-screen quad for the object.
-- **Grime mask:** a pair of render targets that are swapped every frame. Each pixel stores:
+- **The cleaning grid is data:** per cell, the remaining amount of each grime layer, foam, gum and wetness; a spray stamp subtracts `strength × dt` (halved hardness where foamed) inside the nozzle's footprint. Clean % comes from running counters, so it's exact and cheap.
+- **Water is spent per second of spraying,** not per pixel cleaned, so it's always predictable: aiming well is what saves water.
+- **The bot that sets the tank** runs the same grid and nozzles as the player, so the tank always fits the level.
+- **Colour-blind safe:** grime types differ in texture (speckled dust, smooth mud, fuzzy moss, flaky rust, glossy paint), and stickers have an outline, so nothing relies on colour alone.
 
-  | Channel | Stores |
-  |---|---|
-  | R | Remaining hardness of the top grime layer |
-  | G | Remaining hardness of the second layer |
-  | B | Remaining hardness of the third layer |
-  | A | Wetness, which fades back to dry over time |
-
-  Each frame, a brush shader subtracts `strength × dt` along the spray path. The path is interpolated between frames so fast strokes don't leave gaps.
-- **Drawing the final image:** the object outline (rasterised from SVG into a texture) cuts out the pattern from the pattern shader. The grime colour sits on top wherever the mask is above 0, with darkening and highlights where things are wet, plus decal and sparkle textures.
-- **Clean %:** shrink the mask down to 32² on the GPU and read it back every 250 ms. **Never read the full-size mask back to the CPU.**
-- **Water tank use** is worked out on the CPU from the nozzle and spray time. It doesn't depend on what's on screen, so it's always accurate.
-- **Shared with forge:** everything that isn't specific to this game. That includes saves, ads, i18n, audio, UI, the generator seed tools and the bot test harness.
+### Decisions made (2026-12-11)
+- **The reveal: a hidden pattern** on each object (not a picture to guess, not just a clean object).
+- **The limit: a water tank.** Stars by water left; a refill ad (once per level) or retry when it runs dry. No timer.
+- **Meta: the series pattern.** Coins only; four power-ups for coins or an ad; a gallery of 6 sets × 8 objects opened by stars; nozzles unlocked by level. (The draft's gems, tank and pressure upgrades and nozzle skins for gems are dropped; nozzle skins are coin cosmetics.)
+- **Art: drawn in code** from simple shapes (no emoji outlines, so no licence notices). 48 objects at launch.
+- **Name: Rinse Reveal** (kept from the catalog).
+  - **Name check (2026-12-11):** no game called "Rinse Reveal" turned up.
+  - **Close:** the many "Power Wash …" games (Power Wash Cleanup, Power Wash Town, Power Wash and Restoration Inc., Pressure Wash Panic, Power Wash!), Rinse 'n' Rotate, Rinse and Repeat.
+  - On app stores, use a subtitle such as "Rinse Reveal: Power Wash Patterns".
+  - Check again before release.
+- **Music on by default** (as in every other game); this settles an open question from the draft.
 
 ### Open questions
-- Do the outlines come from simple shapes alone, or adapted from Fluent Emoji? Adapting them is faster to make, but needs a licence notice.
-- Music on or off by default?
-- How many outlines at launch: 30, or 20 + 10 in a first update?
+- **Two sides (level 91)** needs a flip animation and a second grid. If it reads poorly on a small phone, swap it for **Rust creep**: rust patches that slowly spread back over clean areas until they're washed.
+- **Drips (level 61)** could annoy players if streaks feel unfair. If testing shows that, make drips only land on areas that are still dirty (they just mark where you haven't washed yet).

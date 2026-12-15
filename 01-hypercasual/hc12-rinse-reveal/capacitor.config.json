@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.rinsereveal",
+  "appName": "Rinse Reveal",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#bfe6ff"
+  },
+  "ios": {
+    "backgroundColor": "#bfe6ff"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#2f9fd8"
+    }
+  }
+}
