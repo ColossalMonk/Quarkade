@@ -106,3 +106,9 @@ Nine languages in `src/data/i18n/` (es, pt, fr, de, it, ru, tr, id, ja), 226 key
 - Long button labels to check on a small phone: `boostYes` (ES, ID), `easierVersion` (all), `mendBar`, `dailyRetry` (TR, ID), `pu_guide` (TR).
 - `crackLeft` in TR reads "{n} tries left".
 - ES, FR and IT use Sí/No (Oui/Non) for the settings toggles.
+
+## Gameplay videos (2026-12-23)
+`press/video-landscape.mp4` and `press/video-portrait.mp4` (18 s, no sound), recorded with
+`node forge/tools/record-video.ts 01-hypercasual/hc11-shave-and-shape 5410 01-hypercasual/hc11-shave-and-shape/tools/video-driver.js 18 "fresh=1&level=14&coins=400"`.
+The driver plays with real pointer drags through the dev hooks.
+

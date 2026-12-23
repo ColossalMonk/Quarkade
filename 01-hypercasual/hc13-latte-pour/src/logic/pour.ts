@@ -52,6 +52,8 @@ export class PourSim {
   time = 0;
   /** The stream's landing point (screen frame, cells) and speed. */
   jug = { x: 0, y: 0, vx: 0, vy: 0, on: false, straight: 1 };
+  /** Where the finger was at the last update (for interpolating between frames). */
+  private lastAim: { x: number; y: number } | null = null;
   /** The foam layer being poured: a new press or a wiggle's swing starts the next. */
   layer = 0;
   /** The swing direction the current layer started with, and reversals so far. */
@@ -91,11 +93,21 @@ export class PourSim {
       this.swing = null;
       this.trail = [[this.jug.x, this.jug.y]];
     }
+    // The finger only reports once a frame; fixed steps in between follow a straight line from the
+    // last report to this one (by time), so a 30 fps phone pours the same as a 60 fps laptop.
+    const from = pressed && this.lastAim ? this.lastAim : input.aim;
+    const before = this.acc - dt;
     this.jug.on = pressed;
+    let s = 0;
     while (this.acc >= DT) {
       this.acc -= DT;
-      this.stepOnce(input, ev);
+      s++;
+      if (input.aim && from && dt > 0) {
+        const f = Math.max(0, Math.min(1, (s * DT - before) / dt));
+        this.stepOnce({ ...input, aim: { x: from.x + (input.aim.x - from.x) * f, y: from.y + (input.aim.y - from.y) * f } }, ev);
+      } else this.stepOnce(input, ev);
     }
+    this.lastAim = input.aim ? { ...input.aim } : null;
     return ev;
   }
 
@@ -248,7 +260,7 @@ export function jitter(s: Script, seed: number, amount = 1): Script {
  * Play a script into a cup. `onStep` is called every frame (the view's replay and the press art).
  * Each stroke is a separate press: lifts let the jug jump.
  */
-export function playScript(sim: PourSim, s: Script, opts: { onStep?: (t: number) => void } = {}): void {
+export function playScript(sim: PourSim, s: Script, opts: { onStep?: (t: number) => void; settle?: number } = {}): void {
   const R = sim.rules.r;
   for (const k of s) {
     const steps = Math.max(1, Math.round(k.dur / DT));
@@ -262,4 +274,10 @@ export function playScript(sim: PourSim, s: Script, opts: { onStep?: (t: number)
     // Each stroke ends with the finger up for a frame (a new press next).
     sim.update(DT, { aim: null, etch: false, jug: 0, flow: 1 });
   }
+  // Let the surface settle (dragged foam drifts on for a moment), as it has by the time a player serves.
+  const settle = Math.round((opts.settle ?? SETTLE) / DT);
+  for (let i = 0; i < settle; i++) sim.update(DT, { aim: null, etch: false, jug: 0, flow: 1 });
 }
+
+/** Seconds the surface settles after a scripted pour before it's looked at. */
+export const SETTLE = 1;

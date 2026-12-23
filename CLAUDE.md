@@ -52,6 +52,17 @@ node forge/tools/build-all.ts 01-hypercasual/<game> app
 cd 01-hypercasual/<game> && node ../../node_modules/@capacitor/cli/bin/capacitor sync android
 ```
 
+Gameplay videos (part of every v1.0; needs Chrome and ffmpeg; use a port that isn't the preview's, e.g. +200):
+
+```bash
+node forge/tools/record-video.ts 01-hypercasual/<game> <port+200> 01-hypercasual/<game>/tools/video-driver.js 18 "fresh=1&level=N&coins=400"
+```
+
+The driver plays the game through its dev hooks with real pointer events; patch
+`HTMLElement.prototype.setPointerCapture` in the driver (synthetic pointers can't be captured), click
+buttons by id, and time real-time play by the game's own clock (headless frames hitch). Check the result
+with a contact sheet: `ffmpeg -i press/video-portrait.mp4 -vf "fps=1/2.3,scale=270:-1,tile=4x2" -frames:v 1 sheet.png`.
+
 - The preview servers are listed in `.claude/launch.json` (one entry per game, its port in
   `STATUS.md`). Start a session in this `Quarkade/` folder so the preview tool finds them.
 - New game: add it to `package.json` → `workspaces`, run `npm install` here, and add a launch entry.

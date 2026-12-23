@@ -24,7 +24,7 @@ const MAX_PARTICLES = 48000;
  * - core: source core size (× R), so speeds stay finite at the landing point.
  * - thinAt: the flow eases off when the jug moves fast (a lifted, thinner stream); at this speed (× R/s) it halves.
  */
-export const TUNE = { dragK: 0.8, dragCouple: 15, dragSigma: 0.16, etchSigma: 0.05, etchGrip: 0.6, tau: 0.3, core: 0.07, thinAt: 3, thinPow: 2, dragFrom: 1.6, dragFull: 2.8, straightFrom: 0.6, straightFull: 0.85, dragMax: 4.5 };
+export const TUNE = { dragK: 0.8, dragCouple: 15, dragSigma: 0.16, etchSigma: 0.05, etchGrip: 0.6, tau: 0.2, core: 0.07, thinAt: 3, thinPow: 2, dragFrom: 1.6, dragFull: 2.8, straightFrom: 0.6, straightFull: 0.85, dragMax: 4.5 };
 
 /** Particle kinds. */
 export const CREMA = 0, MILK = 1, TINT = 2;

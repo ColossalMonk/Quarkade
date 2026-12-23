@@ -3,11 +3,11 @@
 > **Keep this file current.** It's updated in the same commit as every change (see `CLAUDE.md`), so
 > anyone, or any Claude account, can pick up from here with no other history.
 >
-> Last updated: **2026-12-23**, in the commit that adds hc13 Latte Pour v1.0, these handover docs and the CrazyGames videos for hc01–hc10 (after ccada51).
+> Last updated: **2026-12-23**, in the commit that adds hc14 One Peel v1.0, videos for hc11–hc13, the hc13 scoring/frame-timing fix and the CrazyGames hold (after d81a778).
 
 ## Now / next
-- **Now:** hc13 Latte Pour **v1.0** committed and pushed (2026-12-23).
-- **Next:** hc14 One Peel ("Start hc14 design").
+- **Now:** hc14 One Peel **v1.0** committed and pushed (2026-12-23). Gameplay videos are done for hc01–hc14; CrazyGames is on hold.
+- **Next:** hc15 Thaw Out ("Start hc15 design").
 - **Waiting on the user:** see "Open items for the user" below.
 
 ## The plan in one paragraph
@@ -26,7 +26,7 @@ Each game goes through these steps, each started by the user:
 |---|---|---|
 | **Design** | "Start hcNN design" | Research the genre and similar games (links in DESIGN.md), ask the design questions with the question tool (core mechanic, fail rule, look, meta, name), write `hcNN-slug/DESIGN.md` from `01-hypercasual/_DESIGN-TEMPLATE.md`, status Approved |
 | **v0.1** | "Yes, start building" | Playable game: rules, generator, view, controller, HUD, power-ups, meta, shop, daily, tutorial levels 1–20, selftest, curve tool, `BUILD.md`, preview entry; English only |
-| **v1.0** | "Finish v1.0 first" | Translations ×9 (background agent), `editor.html`, press art (`?press=1`, 12 images, icon copied to `resources/icon.png`), Capacitor `android/`, store kit (`STORE.md`, `APP.md`, `legal/privacy.html`), simulate tool, final checks (selftest, tsc, i18n check, 8 builds + app, browser pass in German and Russian on a phone-size screen), docs |
+| **v1.0** | "Finish v1.0 first" | Translations ×9 (background agent), `editor.html`, press art (`?press=1`, 12 images, icon copied to `resources/icon.png`), Capacitor `android/`, store kit (`STORE.md`, `APP.md`, `legal/privacy.html`), simulate tool, **gameplay videos** (`tools/video-driver.js` + `forge/tools/record-video.ts` → `press/video-landscape.mp4` and `video-portrait.mp4`; check a contact sheet of frames), final checks (selftest, tsc, i18n check, 8 builds + app, browser pass in German and Russian on a phone-size screen), docs |
 | **Ship** | "Commit and push" | Scan for personal details, update this file, commit, push |
 
 ## Conventions the user has settled (apply to new games)
@@ -67,18 +67,21 @@ Each game goes through these steps, each started by the user:
 | hc10 | Catnap Shuffle | v1.0 | 70aa64c | `catnap-shuffle` 5208 | Sliding sleepy cats; ships level packs (slow to build: `tools/build-packs.ts parallel 11 2`) |
 | hc11 | Shave & Shape | v1.0 | 0c30fd8 | `shave-and-shape` 5210 | Soap carving to an outline; Turn the bar (3D) |
 | hc12 | Rinse Reveal | v1.0 | ccada51 | `rinse-reveal` 5212 | Power-wash grime off to reveal patterns; tank sized by a washing bot |
-| hc13 | Latte Pour | v1.0 | latest | `latte-pour` 5214 | Particle milk model (blooms, stacks, pull-throughs, wiggles, etching); cards checked by shaky replays; stars by match 60/75/90%; 3 spills ruin the cup; 6 cafés × 8 regulars |
-| hc14–hc50 | see `01-hypercasual/CATALOG.md` | not started | — | — | Built in order |
+| hc13 | Latte Pour | v1.0 | d81a778 + latest | `latte-pour` 5214 | Particle milk model (blooms, stacks, pull-throughs, wiggles, etching); cards checked by shaky replays; stars by match 60/75/90%; 3 spills ruin the cup; 6 cafés × 8 regulars |
+| hc14 | One Peel | v1.0 | latest | `one-peel` 5216 | Fruit spins, hold and drag up/down to steer one unbroken spiral; strain snaps the peel; stars by one-piece coverage 75/88/95%; bot-checked levels; 6 market stalls × 8 fruits, peels kept as sculptures |
+| hc15–hc50 | see `01-hypercasual/CATALOG.md` | not started | — | — | Built in order |
 
 Each game folder has `DESIGN.md` (decisions), `BUILD.md` (how to run and check it, dev switches,
 test hooks, differences from the design, translation notes), `STORE.md` and `APP.md` (release kit).
 
 ## CrazyGames (open route, first portal)
+> **On hold (2026-12-23, the user's call):** no more CrazyGames uploads or drafts until the user picks it up again.
+> The notes below record where it stopped.
 - **hc01 Knotwork:** submitted 2026-12-17 (Basic Launch), *Awaiting review*.
 - **Drafts (files + basic form only), 2026-12-17:** hc02 Density, hc04 Snug Bento, hc05 Aisle Nine,
   hc06 Koi Out, hc07 Harbor Hustle, hc08 Untwine, hc09 Marble Junction, hc10 Catnap Shuffle. Each loads
   in the CrazyGames preview. hc03 Unbolted has no draft yet. A blocked draft can't pass QA, so the
-  Details step (covers, videos, text) is filled when its turn comes. Videos exist for all ten.
+  Details step (covers, videos, text) is filled when its turn comes. Videos exist for hc01–hc14.
 - **Queue:** CrazyGames allows **one game awaiting review or
   in Basic Launch at a time** (portal rule, not in their docs), and new submissions pause
   21 Dec – 10 Jan. So games go in one by one: send the next when the current one's review or
@@ -103,7 +106,7 @@ These are outside what Claude can do here; nothing is released yet.
 - **Playtests** on a real low-end phone (frame rate, touch feel, haptics), and difficulty playtests.
 - **Native-speaker checks** of translations (each BUILD.md lists the doubtful strings).
 - **Name and trademark checks** before each store launch; **hc02's name** is still undecided.
-- **CrazyGames queue:** send hc02 onward one at a time (see the CrazyGames section above).
+- **CrazyGames:** on hold until you pick it up; when you do, send hc02 onward one at a time (see the CrazyGames section above).
 
 ## Picking this up on a new account or machine
 1. Clone `github.com/ColossalMonk/Quarkade` and run `npm install` in the folder.

@@ -53,7 +53,7 @@ All titles are working titles. Before a game is released, check its name on the 
 | hc11 | Shave & Shape ✅ v1.0 built | Satisfying | Drag | 3D | M |
 | hc12 | Rinse Reveal ✅ v1.0 built | Satisfying | Drag | 2D | S |
 | hc13 | Latte Pour ✅ v1.0 built | Satisfying | Hold | 2D | M |
-| hc14 | One Peel | Satisfying | Drag | 3D | M |
+| hc14 | One Peel ✅ v1.0 built | Satisfying | Drag | 3D | M |
 | hc15 | Thaw Out | Satisfying | Tap | 2D | S |
 | hc16 | Crane Day | Timing | Tap | 2D physics | S |
 | hc17 | Yeehaw Loop | Timing | Tap | 2D | S |

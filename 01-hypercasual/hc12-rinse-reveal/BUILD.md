@@ -109,3 +109,9 @@ Nine languages in `src/data/i18n/` (es, pt, fr, de, it, ru, tr, id, ja), 206 key
 - **Mailbox vs Post Box** in FR ("Boîte postale" can read as a PO box), and the **Yards** shop tab in every language (Patios, Quintais, Décors, Plätze, Cortili, Дворы, Avlular, Halaman, 背景).
 - **Long labels on small screens:** FR "Terrasse au bord de l'eau", TR "Çim Biçme Makinesi", ID "Mesin Potong Rumput", RU "Космическая станция", the DE chipped-sticker toast, the RU refill button.
 - **Wordplay** win lines (e.g. DE "Blitzsauber!", JA "ピカピカ！") and keeping Big Wash and Grand Wash distinct (IT "Lavaggio extra!" / "Grande lavaggio").
+
+## Gameplay videos (2026-12-23)
+`press/video-landscape.mp4` and `press/video-portrait.mp4` (18 s, no sound), recorded with
+`node forge/tools/record-video.ts 01-hypercasual/hc12-rinse-reveal 5412 01-hypercasual/hc12-rinse-reveal/tools/video-driver.js 18 "fresh=1&level=3&coins=400"`.
+The driver plays with real pointer drags through the dev hooks.
+

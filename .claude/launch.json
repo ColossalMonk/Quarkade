@@ -186,6 +186,18 @@
         "--strictPort"
       ],
       "port": 5214
+    },
+    {
+      "name": "one-peel",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc14-one-peel",
+        "--port",
+        "5216",
+        "--strictPort"
+      ],
+      "port": 5216
     }
   ]
 }

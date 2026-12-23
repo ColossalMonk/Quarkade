@@ -17,6 +17,8 @@ All commands from `Quarkade/` (see the root `CLAUDE.md`; `npm run` hangs here, c
 | Score calibration (shaky / sloppy / blob per design) | `node …/tools/calibrate.ts` |
 | Pull-through and bloom-size forgiveness | `node …/tools/speeds.ts` |
 | Level spread: design, cup, D vs target, checks, ms | `node …/tools/curve.ts [from] [to] [step]` |
+| Same pour at 60 / 57 / jittery / 30 fps vs its card | `node …/tools/framecheck.ts [level]` |
+| Gameplay videos (`press/video-*.mp4`) | `node forge/tools/record-video.ts 01-hypercasual/hc13-latte-pour 5414 01-hypercasual/hc13-latte-pour/tools/video-driver.js 18 "fresh=1&level=9&coins=400"` |
 | Café pacing vs star gates (3 kinds of player) | `node …/tools/simulate.ts [levels]` |
 | Translations check | `node forge/tools/check-i18n.mjs 01-hypercasual/hc13-latte-pour` |
 | Level editor | `/editor.html` on the dev server |
@@ -99,11 +101,21 @@ main bundle and score differently from the worker's cards.
   an Encore round before the last café.
 - **Android:** `android/` generated and synced (portrait, AdMob test App ID, notifications, billing). Not compiled here.
 
+## After v1.0 (2026-12-23, found while recording the videos)
+
+- **Cards are captured after the foam settles** (`SETTLE` = 1 s in `playScript`): dragged foam drifts on after a
+  pull-through, and cards used to be the frozen in-between state, so a player serving a second later scored
+  far lower (a perfect pour of the card's own script fell from 64% to 41%). Drift time `tau` cut to 0.2 s.
+- **Frame-rate independence:** the finger reports once a frame; the fixed steps in between now follow the line
+  between reports (by time), so 30 fps pours like 60 fps. `tools/framecheck.ts`: hearts and tulips 96–100% at
+  every rate; rosettas still 70–98% (wiggles are chaotic), a tuning item.
+- Slow pull-throughs (0.7 s+) now score low; brisk ones (0.25–0.35 s) 82–98%.
+
 ## Open items (need the user or a real device)
 
 - Real-device feel: pull-through speed, spill speed, the 60 px touch offset, haptics, frame rate on a low-end phone.
 - Native-speaker checks of the translations (see below), the trademark search, portal IDs, AdMob IDs.
-- Gameplay videos for CrazyGames.
+- Rosettas vary with frame timing (70–98% for the same pour); worth a tuning pass.
 - Rosettas and the swan are stylised by the particle model; a polish pass could make rosetta leaves crisper.
 - Twin hearts in bowls sometimes fall back to ~85% for shaky hands (still ★★ for them, ★★★ for a clean pour).
 

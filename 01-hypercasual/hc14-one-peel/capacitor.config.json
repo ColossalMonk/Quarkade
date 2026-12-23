@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.onepeel",
+  "appName": "One Peel",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#f6efe2"
+  },
+  "ios": {
+    "backgroundColor": "#f6efe2"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#3a9a4a"
+    }
+  }
+}
