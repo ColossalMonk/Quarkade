@@ -15,7 +15,8 @@
     "01-hypercasual/hc09-marble-junction",
     "01-hypercasual/hc10-catnap-shuffle",
     "01-hypercasual/hc11-shave-and-shape",
-    "01-hypercasual/hc12-rinse-reveal"
+    "01-hypercasual/hc12-rinse-reveal",
+    "01-hypercasual/hc13-latte-pour"
   ],
   "devDependencies": {
     "@types/node": "^22.20.5",

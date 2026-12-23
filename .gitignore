@@ -7,3 +7,4 @@ Thumbs.db
 press/qa-*.png
 **/press/qa-*.png
 **/.pack-cache/
+.claude/settings.local.json

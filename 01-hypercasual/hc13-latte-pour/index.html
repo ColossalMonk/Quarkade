@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7e3c8" />
+    <title>Latte Pour</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="board" aria-label="Coffee cup"></canvas>
+
+      <aside id="side">
+        <button id="side-display-btn" class="display-card" aria-label="Regulars"></button>
+        <div id="side-sub"></div>
+        <div id="side-stars"></div>
+        <div class="side-buttons">
+          <button id="side-daily" class="btn plain">☕</button>
+          <button id="side-shop" class="btn plain">🛍</button>
+        </div>
+      </aside>
+
+      <header id="hud-top">
+        <button id="btn-menu" class="icon-btn" aria-label="Settings">☰</button>
+        <button id="btn-daily" class="icon-btn" aria-label="Daily Pour">📅</button>
+        <div class="lvl">
+          <div id="lvl-label">Level 1</div>
+          <div id="lvl-tag"></div>
+        </div>
+        <div id="coins" class="pill"><span class="coin">🪙</span><span id="coin-count">0</span></div>
+        <button id="mini-display-btn" class="display-card compact" aria-label="Regulars"></button>
+      </header>
+
+      <div id="hud-sub">
+        <div id="order">
+          <canvas id="order-latte" width="156" height="156"></canvas>
+          <div class="who">
+            <canvas id="order-face" width="80" height="80"></canvas>
+            <b id="order-name"></b>
+            <small id="order-drink"></small>
+          </div>
+        </div>
+        <div class="gauges">
+          <div class="meter" id="fill">
+            <span class="lab">🥛</span>
+            <div class="track"><i id="fill-fill"></i><b style="left: 50%"></b></div>
+          </div>
+          <div class="meter">
+            <span id="spills"><i>💧</i><i>💧</i><i>💧</i></span>
+            <span id="match-num"></span>
+          </div>
+          <div class="meter"><span id="live-stars"><i>★</i><i>★</i><i>★</i></span></div>
+          <div id="effects"></div>
+        </div>
+      </div>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <footer id="hud-bottom">
+        <button id="btn-pause" class="tool" aria-label="Pause"><span class="ic">⏸</span></button>
+        <div id="powerups"></div>
+        <button id="btn-restart" class="tool" aria-label="Restart"><span class="ic">⟲</span></button>
+      </footer>
+
+      <div id="actions">
+        <button id="btn-jug" hidden></button>
+        <button id="btn-serve" disabled>☕ Serve</button>
+      </div>
+
+      <div id="fx-layer"></div>
+      <div id="modal-root"></div>
+      <div id="loading"><div class="spinner"></div></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

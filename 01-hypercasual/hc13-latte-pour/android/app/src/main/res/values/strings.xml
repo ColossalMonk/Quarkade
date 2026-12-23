@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Latte Pour</string>
+    <string name="title_activity_main">Latte Pour</string>
+    <string name="package_name">com.quarkade.lattepour</string>
+    <string name="custom_url_scheme">com.quarkade.lattepour</string>
+</resources>

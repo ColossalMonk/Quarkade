@@ -1,0 +1,191 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "knotwork",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc01-knotwork",
+        "--port",
+        "5190",
+        "--strictPort"
+      ],
+      "port": 5190
+    },
+    {
+      "name": "density",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc02-density",
+        "--port",
+        "5192",
+        "--strictPort"
+      ],
+      "port": 5192
+    },
+    {
+      "name": "unbolted",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc03-unbolted",
+        "--port",
+        "5194",
+        "--strictPort"
+      ],
+      "port": 5194
+    },
+    {
+      "name": "snug-bento",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc04-snug-bento",
+        "--port",
+        "5196",
+        "--strictPort"
+      ],
+      "port": 5196
+    },
+    {
+      "name": "knotwork-prod",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "01-hypercasual/hc01-knotwork",
+        "--outDir",
+        "dist/local",
+        "--port",
+        "5191",
+        "--strictPort"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "density-prod",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "01-hypercasual/hc02-density",
+        "--outDir",
+        "dist/local",
+        "--port",
+        "5193",
+        "--strictPort"
+      ],
+      "port": 5193
+    },
+    {
+      "name": "aisle-nine",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc05-aisle-nine",
+        "--port",
+        "5198",
+        "--strictPort"
+      ],
+      "port": 5198
+    },
+    {
+      "name": "koi-out",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc06-koi-out",
+        "--port",
+        "5200",
+        "--strictPort"
+      ],
+      "port": 5200
+    },
+    {
+      "name": "harbor-hustle",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc07-harbor-hustle",
+        "--port",
+        "5202",
+        "--strictPort"
+      ],
+      "port": 5202
+    },
+    {
+      "name": "untwine",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc08-untwine",
+        "--port",
+        "5204",
+        "--strictPort"
+      ],
+      "port": 5204
+    },
+    {
+      "name": "marble-junction",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc09-marble-junction",
+        "--port",
+        "5206",
+        "--strictPort"
+      ],
+      "port": 5206
+    },
+    {
+      "name": "catnap-shuffle",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc10-catnap-shuffle",
+        "--port",
+        "5208",
+        "--strictPort"
+      ],
+      "port": 5208
+    },
+    {
+      "name": "shave-and-shape",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc11-shave-and-shape",
+        "--port",
+        "5210",
+        "--strictPort"
+      ],
+      "port": 5210
+    },
+    {
+      "name": "rinse-reveal",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc12-rinse-reveal",
+        "--port",
+        "5212",
+        "--strictPort"
+      ],
+      "port": 5212
+    },
+    {
+      "name": "latte-pour",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc13-latte-pour",
+        "--port",
+        "5214",
+        "--strictPort"
+      ],
+      "port": 5214
+    }
+  ]
+}

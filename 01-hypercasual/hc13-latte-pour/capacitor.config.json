@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.lattepour",
+  "appName": "Latte Pour",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#f7e3c8"
+  },
+  "ios": {
+    "backgroundColor": "#f7e3c8"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#c98a4b"
+    }
+  }
+}

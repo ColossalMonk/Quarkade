@@ -2,6 +2,8 @@
 
 **Quark** (the smallest building block) + **arcade**. This is the home of every web game in the plan, from one-tap hypercasual games up to the 60+ minute flagship.
 
+**Where things stand:** [`STATUS.md`](STATUS.md) (updated with every commit). **Working with Claude:** [`CLAUDE.md`](CLAUDE.md).
+
 ## Folders
 
 Each bucket has its own numbered folder. The number matches the bucket in the plan.
