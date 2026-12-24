@@ -17,7 +17,8 @@
     "01-hypercasual/hc11-shave-and-shape",
     "01-hypercasual/hc12-rinse-reveal",
     "01-hypercasual/hc13-latte-pour",
-    "01-hypercasual/hc14-one-peel"
+    "01-hypercasual/hc14-one-peel",
+    "01-hypercasual/hc15-thaw-out"
   ],
   "devDependencies": {
     "@types/node": "^22.20.5",

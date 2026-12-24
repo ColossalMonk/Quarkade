@@ -3,11 +3,11 @@
 > **Keep this file current.** It's updated in the same commit as every change (see `CLAUDE.md`), so
 > anyone, or any Claude account, can pick up from here with no other history.
 >
-> Last updated: **2026-12-23**, in the commit that adds hc14 One Peel v1.0, videos for hc11–hc13, the hc13 scoring/frame-timing fix and the CrazyGames hold (after d81a778).
+> Last updated: **2026-12-24**: hc15 Thaw Out v1.0 built.
 
 ## Now / next
-- **Now:** hc14 One Peel **v1.0** committed and pushed (2026-12-23). Gameplay videos are done for hc01–hc14; CrazyGames is on hold.
-- **Next:** hc15 Thaw Out ("Start hc15 design").
+- **Now:** hc15 Thaw Out: v1.0 built, checked and pushed; not playtested by a person. Gameplay videos are done for hc01–hc15; CrazyGames is on hold.
+- **Next:** hc16 Crane Day design ("Start hc16 design").
 - **Waiting on the user:** see "Open items for the user" below.
 
 ## The plan in one paragraph
@@ -34,7 +34,7 @@ Each game goes through these steps, each started by the user:
   levels **8, 15, 25, 40**; 3 free on unlock. Some cap the level at ★★.
 - **Twists introduced alone** at levels **12, 25, 45, 61, 91**, each with a coach tip and pointing hand.
 - **Collection meta:** 6 themed pages/sets × 8 items, opened by total stars (hc11–hc12 use
-  0 / 25 / 40 / 55 / 70 / 85, hc13 0 / 30 / 60 / 90 / 115 / 140; tune with each game's `simulate.ts`), then Encore rounds.
+  0 / 25 / 40 / 55 / 70 / 85, hc13 0 / 30 / 60 / 90 / 115 / 140, hc15 0 / 20 / 40 / 60 / 80 / 100; tune with each game's `simulate.ts`), then Encore rounds.
 - **Rhythm:** every 5th level a Breather, every 10th a Tricky/Big level (×2 coins), every 50th after
   150 a Grand one. Difficulty `D_target(n) = 3 + 14·(1 − e^(−n/180))` unless a game's levers top out
   (hc12 uses `3 + 10·…`).
@@ -67,9 +67,10 @@ Each game goes through these steps, each started by the user:
 | hc10 | Catnap Shuffle | v1.0 | 70aa64c | `catnap-shuffle` 5208 | Sliding sleepy cats; ships level packs (slow to build: `tools/build-packs.ts parallel 11 2`) |
 | hc11 | Shave & Shape | v1.0 | 0c30fd8 | `shave-and-shape` 5210 | Soap carving to an outline; Turn the bar (3D) |
 | hc12 | Rinse Reveal | v1.0 | ccada51 | `rinse-reveal` 5212 | Power-wash grime off to reveal patterns; tank sized by a washing bot |
-| hc13 | Latte Pour | v1.0 | d81a778 + latest | `latte-pour` 5214 | Particle milk model (blooms, stacks, pull-throughs, wiggles, etching); cards checked by shaky replays; stars by match 60/75/90%; 3 spills ruin the cup; 6 cafés × 8 regulars |
-| hc14 | One Peel | v1.0 | latest | `one-peel` 5216 | Fruit spins, hold and drag up/down to steer one unbroken spiral; strain snaps the peel; stars by one-piece coverage 75/88/95%; bot-checked levels; 6 market stalls × 8 fruits, peels kept as sculptures |
-| hc15–hc50 | see `01-hypercasual/CATALOG.md` | not started | — | — | Built in order |
+| hc13 | Latte Pour | v1.0 | d81a778, 5a0b9f3 | `latte-pour` 5214 | Particle milk model (blooms, stacks, pull-throughs, wiggles, etching); cards checked by shaky replays; stars by match 60/75/90%; 3 spills ruin the cup; 6 cafés × 8 regulars |
+| hc14 | One Peel | v1.0 | 5a0b9f3 | `one-peel` 5216 | Fruit spins, hold and drag up/down to steer one unbroken spiral; strain snaps the peel; stars by one-piece coverage 75/88/95%; bot-checked levels; 6 market stalls × 8 fruits, peels kept as sculptures |
+| hc15 | Thaw Out | v1.0 | latest | `thaw-out` 5218 | Tap grain joints to send cracks along the ice; closed-off chunks fall; 3 hearts; stars by strikes vs par; hold to preview, free undo; museum of 6 halls × (5 finds + 3 animals); 2D canvas, 0.27 MB |
+| hc16–hc50 | see `01-hypercasual/CATALOG.md` | not started | — | — | Built in order |
 
 Each game folder has `DESIGN.md` (decisions), `BUILD.md` (how to run and check it, dev switches,
 test hooks, differences from the design, translation notes), `STORE.md` and `APP.md` (release kit).
@@ -77,11 +78,15 @@ test hooks, differences from the design, translation notes), `STORE.md` and `APP
 ## CrazyGames (open route, first portal)
 > **On hold (2026-12-23, the user's call):** no more CrazyGames uploads or drafts until the user picks it up again.
 > The notes below record where it stopped.
-- **hc01 Knotwork:** submitted 2026-12-17 (Basic Launch), *Awaiting review*.
+- **hc01 Knotwork:** submitted 2026-12-17 (Basic Launch), **rejected 2026-12-23**. The email gave no specific reason, only their
+  usual ones (gameplay quality, broken builds, copyright, integration) and "we'd love to see what you build next".
+  **Our guesses, not their words** (from their [quality guidelines](https://docs.crazygames.com/requirements/quality/)): colour
+  sorting is a crowded genre ("is your game unique?"); the name is shared with other puzzles; the look is brown and beige; a title
+  screen comes before play, while they want new players to land in gameplay.
 - **Drafts (files + basic form only), 2026-12-17:** hc02 Density, hc04 Snug Bento, hc05 Aisle Nine,
   hc06 Koi Out, hc07 Harbor Hustle, hc08 Untwine, hc09 Marble Junction, hc10 Catnap Shuffle. Each loads
-  in the CrazyGames preview. hc03 Unbolted has no draft yet. A blocked draft can't pass QA, so the
-  Details step (covers, videos, text) is filled when its turn comes. Videos exist for hc01–hc14.
+  in the CrazyGames preview (checked 2026-12-17). hc03 Unbolted has no draft yet. A blocked draft can't pass QA, so the
+  Details step (covers, videos, text) is filled when its turn comes. Videos exist for hc01–hc15.
 - **Queue:** CrazyGames allows **one game awaiting review or
   in Basic Launch at a time** (portal rule, not in their docs), and new submissions pause
   21 Dec – 10 Jan. So games go in one by one: send the next when the current one's review or

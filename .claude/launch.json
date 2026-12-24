@@ -198,6 +198,18 @@
         "--strictPort"
       ],
       "port": 5216
+    },
+    {
+      "name": "thaw-out",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc15-thaw-out",
+        "--port",
+        "5218",
+        "--strictPort"
+      ],
+      "port": 5218
     }
   ]
 }

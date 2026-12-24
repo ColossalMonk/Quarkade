@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thaw Out level editor (dev)</title>
+    <style>
+      body { font: 15px system-ui, sans-serif; margin: 0; background: #e3f0ff; color: #1e2f63; }
+      main { display: grid; grid-template-columns: minmax(340px, 520px) 1fr; gap: 16px; padding: 16px; height: calc(100vh - 32px); box-sizing: border-box; }
+      section { display: flex; flex-direction: column; min-height: 0; }
+      textarea { flex: 1; font: 12px ui-monospace, Consolas, monospace; border-radius: 8px; border: 1px solid #a9c4ee; padding: 8px; min-height: 220px; }
+      input, select { font: 14px ui-monospace, monospace; border-radius: 6px; border: 1px solid #a9c4ee; padding: 6px; }
+      input[type="number"] { width: 80px; }
+      button { font: 600 14px system-ui; padding: 8px 12px; border-radius: 8px; border: 0; background: #3b6fd4; color: #fff; cursor: pointer; margin: 4px 4px 0 0; }
+      button.alt { background: #5b74b0; }
+      pre { background: #fff; border-radius: 8px; padding: 10px; white-space: pre-wrap; max-height: 240px; overflow: auto; margin: 8px 0 0; }
+      #stage { position: relative; flex: 1; border-radius: 12px; overflow: hidden; min-height: 400px; }
+      #board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+      #status { position: absolute; left: 10px; top: 10px; font: 600 14px system-ui; background: rgba(255, 255, 255, 0.9); border-radius: 8px; padding: 4px 8px; }
+      .help { font-size: 13px; color: #5b74b0; margin: 4px 0 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2 style="margin:0">Thaw Out level editor</h2>
+        <div class="help">
+          A level as JSON. <code>seed</code> and <code>cells</code> make the grain; <code>items</code> are ids with a centre and radius;
+          <code>rest</code> is the share of ice that shatters by itself; <code>heal</code> is deep freeze (0 = off).
+          Press a joint to preview, let go to strike. Alt-click a joint to add or remove a bubble; Ctrl-click a cell to frost it;
+          Shift-click near a line to make it tough. Solve finds the best plan.
+        </div>
+        <textarea id="json" spellcheck="false"></textarea>
+        <div>
+          <input id="n" type="number" value="60" min="1" />
+          <button class="alt" id="load">Load level N</button>
+          Item: <select id="item"></select>
+        </div>
+        <div>
+          <button id="build">Build</button>
+          <button class="alt" id="reseed">New grain</button>
+          <button id="solve">Solve + rate</button>
+          <button id="replay">Replay the plan</button>
+          <button id="play">Play in game</button>
+          <button class="alt" id="undo">Undo</button>
+          <button class="alt" id="save">Save JSON</button>
+        </div>
+        <pre id="out"></pre>
+      </section>
+      <section><div id="stage"><canvas id="board"></canvas><div id="status"></div></div></section>
+    </main>
+    <script type="module" src="/src/dev/editor.ts"></script>
+  </body>
+</html>

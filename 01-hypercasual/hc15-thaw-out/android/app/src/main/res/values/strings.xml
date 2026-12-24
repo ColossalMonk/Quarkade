@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Thaw Out</string>
+    <string name="title_activity_main">Thaw Out</string>
+    <string name="package_name">com.quarkade.thawout</string>
+    <string name="custom_url_scheme">com.quarkade.thawout</string>
+</resources>

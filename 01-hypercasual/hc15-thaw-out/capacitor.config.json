@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.thawout",
+  "appName": "Thaw Out",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#2b3f8c"
+  },
+  "ios": {
+    "backgroundColor": "#2b3f8c"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#3b6fd4"
+    }
+  }
+}
