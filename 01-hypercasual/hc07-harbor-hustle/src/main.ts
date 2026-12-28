@@ -117,8 +117,23 @@ function currentStars(): number {
 
 // ---------------------------------------------------------------- HUD
 
+/** Shrink the level label until it fits: long ones ("Уровень 163") would end in an ellipsis on a phone. */
+function fitLabel(el: HTMLElement, min = 10): void {
+  el.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(el).fontSize) || 20;
+  // scrollWidth rounds to whole pixels; half a pixel too much is enough for an ellipsis.
+  const text = document.createRange();
+  text.selectNodeContents(el);
+  const tooWide = () => el.scrollWidth > el.clientWidth || text.getBoundingClientRect().width > el.getBoundingClientRect().width + 0.01;
+  while (tooWide() && size > min) {
+    size -= 1;
+    el.style.fontSize = `${size}px`;
+  }
+}
+
 function renderHud(): void {
   $("lvl-label").textContent = playMode === "daily" ? t("dailyShort") : t("level", { n: def.n });
+  fitLabel($("lvl-label"));
   const tag = $("lvl-tag");
   tag.className = "";
   tag.textContent =
@@ -1069,6 +1084,7 @@ async function boot(): Promise<void> {
     const cr = canvas.getBoundingClientRect();
     view.setSafeArea(Math.max(0, $("hud-sub").getBoundingClientRect().bottom - cr.top + 6), Math.max(0, cr.bottom - $("hud-bottom").getBoundingClientRect().top + 8));
     redrawTown();
+    fitLabel($("lvl-label"));
   };
   window.addEventListener("resize", resize);
   bindInput();

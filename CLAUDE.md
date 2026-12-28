@@ -58,10 +58,18 @@ Gameplay videos (part of every v1.0; needs Chrome and ffmpeg; use a port that is
 node forge/tools/record-video.ts 01-hypercasual/<game> <port+200> 01-hypercasual/<game>/tools/video-driver.js 18 "fresh=1&level=N&coins=400"
 ```
 
+If the PC is busy and few frames get captured (the tool prints the fps), put `STEP=1` in front of the command:
+it records frame by frame on a clock of its own, so the video is a smooth 30 fps whatever else is running.
 The driver plays the game through its dev hooks with real pointer events; patch
 `HTMLElement.prototype.setPointerCapture` in the driver (synthetic pointers can't be captured), click
 buttons by id, and time real-time play by the game's own clock (headless frames hitch). Check the result
 with a contact sheet: `ffmpeg -i press/video-portrait.mp4 -vf "fps=1/2.3,scale=270:-1,tile=4x2" -frames:v 1 sheet.png`.
+
+Level label never cut off in all 10 languages, and no top or bottom bar button off screen (part of every v1.0; run it at 320, 360 and 375):
+
+```bash
+node forge/tools/check-labels.ts 360 hc16
+```
 
 - The preview servers are listed in `.claude/launch.json` (one entry per game, its port in
   `STATUS.md`). Start a session in this `Quarkade/` folder so the preview tool finds them.

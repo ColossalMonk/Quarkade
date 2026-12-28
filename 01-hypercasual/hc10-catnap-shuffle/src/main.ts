@@ -131,10 +131,14 @@ function roomBreeds(level: LevelDef): Breed[] {
 // ---------------------------------------------------------------- HUD
 
 /** Shrink a one-line label until it fits (long words on narrow phones). */
-function fitLabel(el: HTMLElement): void {
+function fitLabel(el: HTMLElement, min = 10): void {
   el.style.fontSize = "";
   let size = parseFloat(getComputedStyle(el).fontSize) || 20;
-  while (el.scrollWidth > el.clientWidth && size > 13) {
+  // scrollWidth rounds to whole pixels; half a pixel too much is enough for an ellipsis.
+  const text = document.createRange();
+  text.selectNodeContents(el);
+  const tooWide = () => el.scrollWidth > el.clientWidth || text.getBoundingClientRect().width > el.getBoundingClientRect().width + 0.01;
+  while (tooWide() && size > min) {
     size -= 1;
     el.style.fontSize = `${size}px`;
   }

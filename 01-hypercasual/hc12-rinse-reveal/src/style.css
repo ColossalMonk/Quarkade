@@ -637,3 +637,19 @@ body.wide #nozzles {
   display: block;
   margin: 4px auto;
 }
+
+/* ---------- very narrow phones: room for the level number ---------- */
+@media (max-width: 340px) {
+  #hud-top {
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+  #hud-top .icon-btn {
+    width: 38px;
+  }
+  .lvl {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}

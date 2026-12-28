@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Crane Day</string>
+    <string name="title_activity_main">Crane Day</string>
+    <string name="package_name">com.quarkade.craneday</string>
+    <string name="custom_url_scheme">com.quarkade.craneday</string>
+</resources>

@@ -152,10 +152,14 @@ function currentStars(match = lvl.match): number {
 
 // ---------------------------------------------------------------- HUD
 
-function fitLabel(el: HTMLElement, min = 13): void {
+function fitLabel(el: HTMLElement, min = 10): void {
   el.style.fontSize = "";
   let size = parseFloat(getComputedStyle(el).fontSize) || 20;
-  while (el.scrollWidth > el.clientWidth && size > min) {
+  // scrollWidth rounds to whole pixels; half a pixel too much is enough for an ellipsis.
+  const text = document.createRange();
+  text.selectNodeContents(el);
+  const tooWide = () => el.scrollWidth > el.clientWidth || text.getBoundingClientRect().width > el.getBoundingClientRect().width + 0.01;
+  while (tooWide() && size > min) {
     size -= 1;
     el.style.fontSize = `${size}px`;
   }

@@ -772,3 +772,36 @@ body.wide #hud-sub {
 :root {
   --coach-low: 236px;
 }
+
+/* ---------- very narrow phones: room for the level number ---------- */
+@media (max-width: 340px) {
+  #hud-top {
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+  #hud-top .icon-btn {
+    width: 38px;
+  }
+}
+
+/* ---------- phones: the seven bottom buttons share the width, so Restart never runs off the edge ---------- */
+@media (max-width: 400px) {
+  #hud-bottom {
+    left: 8px;
+    right: 8px;
+    gap: 4px;
+  }
+  #powerups {
+    flex: 4 1 12px; /* four buttons, plus the three gaps between them */
+    min-width: 0;
+    gap: 4px;
+  }
+  #hud-bottom .tool,
+  .pu {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+  }
+}

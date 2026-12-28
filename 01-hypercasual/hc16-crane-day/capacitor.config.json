@@ -1,0 +1,16 @@
+{
+  "appId": "com.quarkade.craneday",
+  "appName": "Crane Day",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#2f9ef2"
+  },
+  "ios": {
+    "backgroundColor": "#2f9ef2"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#e8553f"
+    }
+  }
+}

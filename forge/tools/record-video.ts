@@ -25,6 +25,48 @@ const seconds = Number(secArg ?? 18);
 const query = queryArg ?? "fresh=1";
 const driver = readFileSync(resolve(driverArg), "utf8");
 const only = process.env.ONLY; // "landscape" or "portrait"
+// STEP=1 records frame by frame: the page's clocks only move when the recorder says so (1/30 s per picture),
+// so the video is smooth however busy the PC is. Timers, animation frames and CSS animations all follow.
+const step = !!process.env.STEP;
+const FPS = 30;
+const STEP_CLOCKS = `(() => {
+  let now = 1000, id = 1; const d0 = Date.now(), real = window.setTimeout.bind(window);
+  let timers = [], frames = [];
+  performance.now = () => now; Date.now = () => Math.round(d0 + now);
+  window.requestAnimationFrame = (f) => (frames.push({ id: ++id, f }), id);
+  window.cancelAnimationFrame = (n) => { frames = frames.filter((x) => x.id !== n); };
+  const add = (f, ms, every, a) => (timers.push({ id: ++id, f, at: now + Math.max(1, Number(ms) || 0), every, a }), id);
+  window.setTimeout = (f, ms, ...a) => add(f, ms, 0, a);
+  window.setInterval = (f, ms, ...a) => add(f, ms, Math.max(1, Number(ms) || 0), a);
+  window.clearTimeout = window.clearInterval = (n) => { timers = timers.filter((x) => x.id !== n); };
+  const settle = async () => { for (let i = 0; i < 12; i++) await null; };
+  const go = (f, ...a) => { try { typeof f === "function" && f(...a); } catch (e) { console.error(e); } };
+  window.__vstep = async (ms) => {
+    for (let half = 0; half < 2; half++) {
+      const end = now + ms / 2;
+      for (;;) {
+        const t = timers.filter((x) => x.at <= end).sort((a, b) => a.at - b.at || a.id - b.id)[0];
+        if (!t) break;
+        now = Math.max(now, t.at);
+        if (t.every) t.at += t.every; else timers = timers.filter((x) => x !== t);
+        go(t.f, ...t.a);
+        await settle();
+      }
+      now = end;
+      const run = frames; frames = [];
+      for (const x of run) go(x.f, now);
+      await settle();
+    }
+    for (const a of document.getAnimations()) {
+      if (a.playState === "finished") continue;
+      a.pause();
+      const end = a.effect ? a.effect.getComputedTiming().endTime : 0, at = Number(a.currentTime || 0) + ms;
+      if (at >= end) a.finish(); else a.currentTime = at;
+    }
+    await new Promise((r) => real(r, 0));
+    return [window.__videoRec, window.__videoDone];
+  };
+})()`;
 
 const CHROME = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const sizes = [
@@ -90,6 +132,7 @@ async function recordOne(size: { name: string; w: number; h: number }, dbgPort: 
       console.log("  [page error]", m.params.args.map((a: any) => a.value ?? a.description).join(" "));
     if (m.method === "Runtime.exceptionThrown") console.log("  [page exception]", m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
   });
+  if (step) await s("Page.addScriptToEvaluateOnNewDocument", { source: STEP_CLOCKS });
   await s("Page.navigate", { url: `http://localhost:${port}/?${query}` });
   await sleep(4000);
 
@@ -112,7 +155,7 @@ async function recordOne(size: { name: string; w: number; h: number }, dbgPort: 
     const __phase = { setup: true }; window.__videoPhase = __phase;
     ${driver}
   })()`;
-  await s("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: size.w, maxHeight: size.h, everyNthFrame: 1 });
+  if (!step) await s("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: size.w, maxHeight: size.h, everyNthFrame: 1 });
   // The driver signals the start of the recorded part by setting window.__videoRec = true.
   await s("Runtime.evaluate", { expression: "window.__videoRec = false; window.__videoDone = false;" });
   const run = s("Runtime.evaluate", {
@@ -121,14 +164,24 @@ async function recordOne(size: { name: string; w: number; h: number }, dbgPort: 
   });
   await run;
   const t0 = Date.now();
-  while (Date.now() - t0 < (seconds + 60) * 1000) {
-    const r = await s("Runtime.evaluate", { expression: "[window.__videoRec, window.__videoDone]", returnByValue: true });
+  while (Date.now() - t0 < (seconds + 60) * 1000 * (step ? 6 : 1)) {
+    const expression = step ? `window.__vstep(${1000 / FPS})` : "[window.__videoRec, window.__videoDone]";
+    const r = await s("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: step });
     const [rec, done] = r.result.value;
     if (rec && !recording) recording = true;
     if (done) break;
+    if (step) {
+      if (rec) {
+        const shot = await s("Page.captureScreenshot", { format: "jpeg", quality: 92, optimizeForSpeed: true });
+        const file = join(dir, `f${String(frames.length).padStart(5, "0")}.jpg`);
+        writeFileSync(file, Buffer.from(shot.data, "base64"));
+        frames.push({ t: frames.length / FPS, file });
+      } else await sleep(8); // Loading and the level worker run on real time.
+      continue;
+    }
     await sleep(100);
   }
-  await s("Page.stopScreencast");
+  if (!step) await s("Page.stopScreencast");
   await cdp.send("Target.closeTarget", { targetId });
   cdp.ws.close();
   if (frames.length < 10) throw new Error(`${size.name}: only ${frames.length} frames captured`);

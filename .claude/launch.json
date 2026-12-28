@@ -210,6 +210,18 @@
         "--strictPort"
       ],
       "port": 5218
+    },
+    {
+      "name": "crane-day",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "01-hypercasual/hc16-crane-day",
+        "--port",
+        "5220",
+        "--strictPort"
+      ],
+      "port": 5220
     }
   ]
 }
